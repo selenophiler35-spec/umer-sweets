@@ -1,0 +1,190 @@
+<!--
+Umer Sweets - Single-file responsive landing page
+Instructions: Save this content as `index.html` and open in a browser. Images are placeholders; replace with real images.
+This file includes: Hero, About, Menu, Offers, Features, Payments, Contact form, and basic responsive CSS + tiny JS for mobile nav and demo payment modal.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Umer Sweets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#c0392b;--accent-2:#d35400;--bg:#fff7f6;--card:#ffffff;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial;line-height:1.4;margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:#222}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:radial-gradient(circle at 30% 30%,#fff,#ffd6d6);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    nav{display:flex;gap:18px}
+    nav a{color:#333;text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+    .hero h1{font-size:36px;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 16px}
+    .hero .actions{display:flex;gap:12px}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.05)}
+    .offer-badge{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:8px 12px;border-radius:999px;font-weight:700;display:inline-block}
+    .sweets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .item{border-radius:12px;overflow:hidden}
+    .item img{width:100%;height:160px;object-fit:cover;display:block}
+    .item .meta{padding:10px}
+    .features{display:flex;gap:12px;margin-top:18px}
+    .feature{flex:1;padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fffefc);text-align:center}
+    .payments{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+    .pay{padding:12px 14px;border-radius:10px;border:1px dashed #eee;min-width:160px;display:flex;gap:8px;align-items:center}
+    .footer{margin-top:30px;padding:20px;border-top:1px solid #eee;color:var(--muted)}
+    .offers{display:flex;gap:12px;flex-wrap:wrap}
+    .coupon{background:#fff5f4;border:1px solid #ffdada;padding:12px;border-radius:10px}
+    .contact{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    input,textarea,button{font-family:inherit}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eee}
+    button{background:var(--accent);color:white;border:none;padding:12px 14px;border-radius:10px;font-weight:700}
+
+    /* responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .sweets-grid{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+      nav{display:none}
+    }
+    @media(max-width:520px){
+      .sweets-grid{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+      .hero h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">U</div>
+        <div>
+          <div style="font-weight:700">Umer Sweets</div>
+          <div style="font-size:12px;color:var(--muted)">Traditional sweets • Fresh daily</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#payments">Payments</a>
+        <a href="#contact" class="cta">Order Now</a>
+      </nav>
+      <button class="cta" style="display:none">Order</button>
+    </header>
+
+    <section class="hero" id="home">
+      <div>
+        <span class="offer-badge">Best Seller: Gulab Jamun</span>
+        <h1>Umer Sweets — The taste of home</h1>
+        <p>Fresh, handmade mithai (sweets), mithai boxes for celebrations, custom party orders and same-day delivery across town.</p>
+        <div class="actions">
+          <a href="#menu" class="cta">See Menu</a>
+          <a href="#offers" style="padding:10px 14px;border-radius:10px;border:1px solid #eee;text-decoration:none;color:#333">Today's Offers</a>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <strong>Quick Picks</strong>
+          <div class="sweets-grid" style="margin-top:12px">
+            <div class="item card"><img src="https://picsum.photos/seed/gulab/420/300" alt="gulab jamun"><div class="meta"><strong>Gulab Jamun</strong><div style="color:var(--muted);font-size:13px">Classic syrup-soaked balls</div></div></div>
+            <div class="item card"><img src="https://picsum.photos/seed/laddu/420/300" alt="laddu"><div class="meta"><strong>Laddu</strong><div style="color:var(--muted);font-size:13px">Sweet & crumbly</div></div></div>
+            <div class="item card"><img src="https://picsum.photos/seed/barfi/420/300" alt="barfi"><div class="meta"><strong>Barfi</strong><div style="color:var(--muted);font-size:13px">Creamy milk fudge</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Today's Cozy Offers</h3>
+          <p style="margin:0 0 12px;color:var(--muted)">Small treats, big smiles — limited-time coupons below.</p>
+          <div class="offers">
+            <div class="coupon"><strong>UMER10</strong><div style="font-size:13px;color:var(--muted)">10% off orders above ₹500</div></div>
+            <div class="coupon"><strong>FREEBOX</strong><div style="font-size:13px;color:var(--muted)">Free small box with every 1kg order</div></div>
+            <div class="coupon"><strong>LATEDEAL</strong><div style="font-size:13px;color:var(--muted)">20% off evening pickups (6–9pm)</div></div>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid #f0e6e6">
+          <h4 style="margin:0 0 8px">Why choose us?</h4>
+          <div class="features">
+            <div class="feature"><strong>Fresh Daily</strong><div style="font-size:13px;color:var(--muted)">Made each morning</div></div>
+            <div class="feature"><strong>Custom Orders</strong><div style="font-size:13px;color:var(--muted)">Party boxes, wedding trays</div></div>
+            <div class="feature"><strong>Delivery</strong><div style="font-size:13px;color:var(--muted)">Same-day & scheduled</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px">Payments we accept</h4>
+          <div class="payments" id="payments">
+            <div class="pay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="20" height="14" x="2" y="5" rx="2" stroke="#333" stroke-width="1.2"/></svg><div style="font-weight:700">Cash on Delivery</div></div>
+            <div class="pay"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#333" stroke-width="1.2"/></svg><div style="font-weight:700">Card (Visa/MC)</div></div>
+            <div class="pay"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#333" stroke-width="1.2" fill="none"/></svg><div style="font-weight:700">JazzCash</div></div>
+            <div class="pay"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 12h18" stroke="#333" stroke-width="1.5"/></svg><div style="font-weight:700">Easypaisa</div></div>
+            <div class="pay"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#333" stroke-width="1.2"/></svg><div style="font-weight:700">PayPal / Stripe</div></div>
+          </div>
+          <p style="margin-top:10px;color:var(--muted);font-size:13px">We support online card payments, mobile wallets, and cash on delivery. For large corporate / wedding orders we can arrange bank transfer or invoice.</p>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button onclick="showPaymentDemo()">Pay Online (Demo)</button>
+            <button style="background:#eee;color:#333" onclick="window.location='#contact'">Request Invoice</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" style="margin-top:20px">
+      <h2>Menu Highlights</h2>
+      <p style="color:var(--muted)">A small selection — replace or expand with your full menu/pricing.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="card"><strong>1kg Gulab Jamun</strong><div style="color:var(--muted)">Sweet syrup, soft texture</div></div>
+        <div class="card"><strong>1kg Mix Mithai</strong><div style="color:var(--muted)">Assorted favorites</div></div>
+        <div class="card"><strong>500g Besan Laddu</strong><div style="color:var(--muted)">Rich & aromatic</div></div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:20px">
+      <h2>Contact & Orders</h2>
+      <div class="contact">
+        <div>
+          <p style="color:var(--muted)">Message us for custom boxes, event orders or same-day delivery. Phone support: <strong>+92 300 1234567</strong></p>
+          <form onsubmit="event.preventDefault();alert('Thanks! We will contact you soon.');this.reset();">
+            <input type="text" placeholder="Your name" required />
+            <input type="tel" placeholder="Phone number" required style="margin-top:8px" />
+            <textarea placeholder="Your message / order details" rows="4" style="margin-top:8px"></textarea>
+            <div style="margin-top:10px;display:flex;gap:8px"><button type="submit">Send Order</button><button type="button" style="background:#fff;border:1px solid #eee;color:#333" onclick="window.location='#payments'">Payment options</button></div>
+          </form>
+        </div>
+
+        <div>
+          <div class="card">
+            <h4 style="margin:0">Visit Us</h4>
+            <p style="color:var(--muted);margin-top:6px">Umer Sweets Shop<br/>Main Street, Near Clock Tower<br/>Open: 9:00 AM – 10:00 PM</p>
+            <div style="margin-top:8px;display:flex;gap:8px"><a href="#" style="text-decoration:none;color:var(--accent);font-weight:700">Get directions</a><a href="#" style="text-decoration:none;color:var(--accent);font-weight:700">Call us</a></div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h4 style="margin:0">Quick Order</h4>
+            <p style="color:var(--muted);margin-top:6px">Want to place a quick order? Call or WhatsApp us and mention code <strong>UMER10</strong> for 10% off (conditions apply).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>&copy; <strong>Umer Sweets</strong> — Fresh since today</div>
+        <div style="color:var(--muted)">Made with ❤️ • Replace phone & address with real details</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function showPaymentDemo(){
+      alert('This is a demo. To enable real payments integrate Stripe/PayPal/JazzCash APIs and update the payment URLs.');
+    }
+  </script>
+</body>
+</html>
